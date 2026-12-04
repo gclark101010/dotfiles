@@ -55,7 +55,7 @@ Visual line mode to for line wrap
     :config (which-key-mode))
 #+END_SRC
 
-* The rest
+* ido, Counsel, Swiper & ivy
 #+BEGIN_SRC emacs-lisp
 
 (setq ido-enable-flex-matching t)
@@ -85,6 +85,12 @@ Visual line mode to for line wrap
 
 
 #+END_SRC
+
+Ivy shift-space (S-SPC) wipes capture mode minibuffer: super annoying
+#+begin_src emacs-lisp
+(with-eval-after-load 'ivy
+(keymap-unset ivy-minibuffer-map "S-SPC"))
+#+end_src
 * Auto-complete
 #+begin_src emacs-lisp
   (use-package auto-complete
