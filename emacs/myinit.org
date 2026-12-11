@@ -1062,3 +1062,7 @@ This code is from [[https://stackoverflow.com/a/32914548][StackOverflow]] for op
 
   (add-to-list 'org-src-lang-modes '("plantuml" . plantuml))
 #+end_src
+* Fireplace
+#+begin_src emacs-lisp
+(use-package fireplace)
+#+end_src
