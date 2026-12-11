@@ -423,6 +423,11 @@ Time format for clock reports
 (setq org-duration-format 'h:mm)
 #+end_src
 
+Set default maxlevel 3 for clock reports. This is for daily time reporting (instead of weekly)
+#+begin_src emacs-lisp
+  (setq org-clock-clocktable-default-properties '(:maxlevel 3))
+#+end_src
+
 This will hide heading bullets and format org mode buffers a bit easier to read by indenting (or "tabbing") the content over by a specified amount per heading.
 #+begin_src emacs-lisp
   (add-hook 'org-mode-hook 'org-indent-mode)
