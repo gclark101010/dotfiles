@@ -354,6 +354,21 @@ Copy Buffer Filename to Clipboard
 #+end_src
 
 #+begin_src emacs-lisp
+  (defun my/org-clip-link ()
+    "Copy a relative Org link to the current file and line."
+    (interactive)
+    (require 'ol)
+    (let* ((file (or (buffer-file-name)
+                     (user-error "This buffer is not visiting a file")))
+           (target (format "file:%s::%d"
+                           (file-name-nondirectory file)
+                           (line-number-at-pos nil t)))
+           (link (org-link-make-string target)))
+      (kill-new link)
+      (message "Copied: %s" link)))
+#+end_src
+
+#+begin_src emacs-lisp
   (defun my/copy-python-module-path ()
     "Copy the Python module path (e.g. module.submodule.file) to the kill ring.
 With pyproject.toml: walks down from project root to find the first package
