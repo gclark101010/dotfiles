@@ -360,10 +360,10 @@ Copy Buffer Filename to Clipboard
     (require 'ol)
     (let* ((file (or (buffer-file-name)
                      (user-error "This buffer is not visiting a file")))
-           (target (format "file:%s::%d"
-                           (file-name-nondirectory file)
-                           (line-number-at-pos nil t)))
-           (link (org-link-make-string target)))
+  	 (line (line-number-at-pos nil t))
+  	 (target (format "file:%s::%d" (expand-file-name file) line))
+  	 (description (format "%s::%d" (file-name-nondirectory file) line))
+           (link (org-link-make-string target description)))
       (kill-new link)
       (message "Copied: %s" link)))
 #+end_src
