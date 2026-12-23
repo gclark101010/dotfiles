@@ -55,7 +55,7 @@ Visual line mode to for line wrap
     :config (which-key-mode))
 #+END_SRC
 
-* The rest
+* ido, Counsel, Swiper & ivy
 #+BEGIN_SRC emacs-lisp
 
 (setq ido-enable-flex-matching t)
@@ -85,6 +85,12 @@ Visual line mode to for line wrap
 
 
 #+END_SRC
+
+Ivy shift-space (S-SPC) wipes capture mode minibuffer: super annoying
+#+begin_src emacs-lisp
+(with-eval-after-load 'ivy
+(keymap-unset ivy-minibuffer-map "S-SPC"))
+#+end_src
 * Auto-complete
 #+begin_src emacs-lisp
   (use-package auto-complete
@@ -191,11 +197,9 @@ Visual line mode to for line wrap
 (use-package poetry
 :ensure t)
 
-;; Enable Poetry tracking mode globally
-(poetry-tracking-mode 1)
-
-;; Set the strategy to use Projectile for switching environments
+;; Poetry reads the tracking strategy when enabling the mode.
 (setq poetry-tracking-strategy 'projectile)
+(poetry-tracking-mode 1)
 
 ;; Guard against poetry-tracking-mode activating invalid paths as virtualenvs.
 ;; When a project has no poetry venv configured, `poetry env info -p` returns
@@ -348,6 +352,21 @@ Copy Buffer Filename to Clipboard
 #+end_src
 
 #+begin_src emacs-lisp
+  (defun my/org-clip-link ()
+    "Copy a relative Org link to the current file and line."
+    (interactive)
+    (require 'ol)
+    (let* ((file (or (buffer-file-name)
+                     (user-error "This buffer is not visiting a file")))
+  	 (line (line-number-at-pos nil t))
+  	 (target (format "file:%s::%d" (expand-file-name file) line))
+  	 (description (format "%s::%d" (file-name-nondirectory file) line))
+           (link (org-link-make-string target description)))
+      (kill-new link)
+      (message "Copied: %s" link)))
+#+end_src
+
+#+begin_src emacs-lisp
   (defun my/copy-python-module-path ()
     "Copy the Python module path (e.g. module.submodule.file) to the kill ring.
 With pyproject.toml: walks down from project root to find the first package
@@ -400,6 +419,11 @@ Time format for clock reports
 #+begin_src emacs-lisp
 ;; https://stackoverflow.com/questions/61684949/time-formatting-for-org-clocktable-report
 (setq org-duration-format 'h:mm)
+#+end_src
+
+Set default maxlevel 3 for clock reports. This is for daily time reporting (instead of weekly)
+#+begin_src emacs-lisp
+  (setq org-clock-clocktable-default-properties '(:maxlevel 3))
 #+end_src
 
 This will hide heading bullets and format org mode buffers a bit easier to read by indenting (or "tabbing") the content over by a specified amount per heading.
@@ -1035,4 +1059,8 @@ This code is from [[https://stackoverflow.com/a/32914548][StackOverflow]] for op
           plantuml-java-args '("-Djava.awt.headless=true" "-Xmx512m" "-jar")))
 
   (add-to-list 'org-src-lang-modes '("plantuml" . plantuml))
+#+end_src
+* Fireplace
+#+begin_src emacs-lisp
+(use-package fireplace)
 #+end_src
