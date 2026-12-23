@@ -197,11 +197,9 @@ Ivy shift-space (S-SPC) wipes capture mode minibuffer: super annoying
 (use-package poetry
 :ensure t)
 
-;; Enable Poetry tracking mode globally
-(poetry-tracking-mode 1)
-
-;; Set the strategy to use Projectile for switching environments
+;; Poetry reads the tracking strategy when enabling the mode.
 (setq poetry-tracking-strategy 'projectile)
+(poetry-tracking-mode 1)
 
 ;; Guard against poetry-tracking-mode activating invalid paths as virtualenvs.
 ;; When a project has no poetry venv configured, `poetry env info -p` returns
