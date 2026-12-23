@@ -8,8 +8,13 @@
 
 ;; Stuff from Zamansky
 (org-babel-load-file (expand-file-name "~/.dotfiles/emacs/myinit.org"))
-;;(org-babel-load-file (expand-file-name "myinit.org"))
 ;; End of Zamansky
+
+;; Conditional load of local.el
+;; For configs etc that you don't want in git
+(let ((local-init (expand-file-name "local.el" user-emacs-directory)))
+  (when (file-readable-p local-init)
+    (load-file local-init)))
 
 ;; Enable transient mark mode
 (transient-mark-mode 1)
